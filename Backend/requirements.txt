@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+mysql-connector-python
+python-multipart
+httpx
+pydantic
+typing-extensions
+python-socketio
+passlib[bcrypt]
+python-jose[cryptography]
+slowapi

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FF5733" />
+    <meta name="description" content="FastFood Pro - Đặt món ngon, giao hàng tận nơi" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Lexend + Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN (development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Lexend', 'sans-serif'],
+              body: ['Roboto', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50:  '#fff4f0',
+                100: '#ffe4d9',
+                200: '#ffbfa8',
+                300: '#ff9a77',
+                400: '#ff7550',
+                500: '#FF5733',
+                600: '#e63d1a',
+                700: '#C70039',
+                800: '#9e002e',
+                900: '#750022',
+              }
+            },
+            animation: {
+              'fly': 'fly 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'bounce-cart': 'bounceCart 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97)',
+              'skeleton': 'skeleton 1.5s ease-in-out infinite',
+              'fade-up': 'fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards',
+              'slide-in-right': 'slideInRight 0.5s cubic-bezier(0.22,1,0.36,1) forwards',
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+              slideInRight: {
+                '0%': { opacity: '0', transform: 'translateX(40px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' }
+              },
+              skeleton: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' }
+              },
+              bounceCart: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '30%': { transform: 'scale(1.3) rotate(-5deg)' },
+                '60%': { transform: 'scale(0.9) rotate(5deg)' },
+                '80%': { transform: 'scale(1.1)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Sign-In SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <title>FastFood Pro - Đặt Món Ngon Giao Tận Nơi</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

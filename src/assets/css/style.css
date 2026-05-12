@@ -1,0 +1,341 @@
+/* =========================================
+   1. GLOBAL & BRAND STYLES
+   ========================================= */
+
+.fast-food-gradient {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ff6b6b; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* =========================================
+   2. MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+    body { padding-bottom: 74px; }
+}
+
+/* =========================================
+   3. TAB SYSTEM (Admin / Index)
+   ========================================= */
+
+.tab-content { display: none; animation: fadeIn 0.4s ease; }
+.tab-content.active { display: block; }
+
+/* FAB */
+#fab-options.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+#fab-icon.rotate-45 { transform: rotate(45deg); }
+
+/* =========================================
+   4. ADMIN DASHBOARD
+   ========================================= */
+
+#sidebar { transition: transform 0.3s ease-in-out; }
+
+.nav-item.active {
+    background-color: #fef2f2;
+    color: #ef4444;
+    border-right: 3px solid #ef4444;
+}
+
+main::-webkit-scrollbar { width: 8px; }
+main::-webkit-scrollbar-track { background: #f1f1f1; }
+main::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+main::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@media (max-width: 768px) {
+    #sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        transform: translateX(-100%);
+        z-index: 50;
+    }
+    #sidebar.open { transform: translateX(0); }
+}
+
+.admin-overlay {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+}
+.admin-login-form {
+    background: white; padding: 2rem;
+    border-radius: 1rem; width: 90%; max-width: 400px;
+}
+
+/* =========================================
+   5. AUTH MODAL
+   ========================================= */
+
+.auth-modal {
+    display: none;
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center; align-items: center;
+}
+.auth-modal.active { display: flex; }
+
+#authModal { animation: fadeInModal 0.3s ease-out; }
+
+.auth-container {
+    background: white; border-radius: 1rem;
+    width: 90%; max-width: 400px;
+    max-height: 90vh; overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+.auth-tabs { display: flex; border-bottom: 2px solid #f1f1f1; }
+.auth-tab {
+    flex: 1; padding: 1rem; text-align: center;
+    font-weight: bold; cursor: pointer; transition: all 0.3s;
+}
+.auth-tab.active { color: #ef4444; border-bottom: 2px solid #ef4444; }
+
+.auth-content { padding: 2rem; }
+.auth-content.hidden { display: none; }
+
+.auth-input {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb; border-radius: 0.5rem;
+    margin-bottom: 1rem; transition: all 0.3s;
+}
+.auth-input:focus {
+    outline: none; border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+}
+
+.auth-button {
+    width: 100%; padding: 0.75rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+    color: white; font-weight: bold;
+    border: none; border-radius: 0.5rem;
+    cursor: pointer; transition: transform 0.3s;
+}
+.auth-button:hover { transform: translateY(-2px); }
+
+.auth-divider {
+    text-align: center; margin: 1rem 0; position: relative;
+}
+.auth-divider::before,
+.auth-divider::after {
+    content: ""; position: absolute; top: 50%;
+    width: 45%; height: 1px; background-color: #e5e7eb;
+}
+.auth-divider::before { left: 0; }
+.auth-divider::after  { right: 0; }
+.auth-divider span {
+    background-color: white; padding: 0 0.5rem;
+    color: #9ca3af; font-size: 0.875rem;
+}
+
+/* Auth messages */
+.auth-message {
+    padding: 0.75rem; border-radius: 0.5rem;
+    margin-bottom: 1rem; font-size: 0.875rem;
+    display: flex; align-items: center; gap: 0.5rem;
+}
+.auth-message.error   { background-color: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+.auth-message.success { background-color: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0; }
+.auth-message i { font-size: 1rem; }
+
+/* =========================================
+   6. PASSWORD INPUT
+   ========================================= */
+
+.password-input-container { position: relative; width: 100%; }
+.password-input-container input { width: 100%; padding-right: 40px; }
+
+.toggle-password {
+    position: absolute; right: 10px; top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer; color: #9ca3af;
+    z-index: 10; transition: color 0.3s;
+}
+.toggle-password:hover { color: #ef4444; }
+
+/* =========================================
+   7. FORGOT PASSWORD
+   ========================================= */
+
+.forgot-password-link { text-align: right; margin-bottom: 0.5rem; }
+.forgot-password-link a {
+    color: #ef4444; font-size: 0.875rem;
+    text-decoration: none; transition: all 0.3s;
+}
+.forgot-password-link a:hover { text-decoration: underline; color: #dc2626; }
+
+.forgot-password-modal {
+    display: none;
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1100; justify-content: center; align-items: center;
+    backdrop-filter: blur(4px);
+}
+.forgot-password-modal.active { display: flex; }
+
+.forgot-password-container {
+    background: white; border-radius: 1rem;
+    width: 90%; max-width: 400px;
+    padding: 2rem; animation: slideUp 0.3s ease;
+}
+
+/* =========================================
+   8. USER DROPDOWN
+   ========================================= */
+
+.user-info { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; position: relative; }
+
+.user-dropdown {
+    position: absolute; top: 100%; right: 0;
+    width: 200px; background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    margin-top: 0.5rem; display: none; z-index: 100;
+}
+.user-dropdown.show { display: block; }
+
+.user-dropdown-item { padding: 0.75rem 1rem; transition: all 0.3s; }
+.user-dropdown-item:hover { background-color: #f3f4f6; }
+.user-dropdown-item i { width: 20px; margin-right: 0.5rem; color: #6b7280; }
+
+/* =========================================
+   9. TOAST NOTIFICATION
+   ========================================= */
+
+.toast {
+    position: fixed; bottom: 20px; right: 20px;
+    padding: 1rem 1.5rem; background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    transform: translateX(400px); transition: transform 0.3s ease;
+    z-index: 2000; border-left: 4px solid;
+}
+.toast.show    { transform: translateX(0); }
+.toast.success { border-left-color: #10b981; }
+.toast.error   { border-left-color: #ef4444; }
+.toast.info    { border-left-color: #3b82f6; }
+
+/* =========================================
+   10. BUTTON LOADING
+   ========================================= */
+
+.button-loading { position: relative; pointer-events: none; opacity: 0.7; }
+.button-loading::after {
+    content: ""; position: absolute;
+    width: 20px; height: 20px;
+    top: 50%; left: 50%;
+    margin-left: -10px; margin-top: -10px;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* =========================================
+   11. BACKDROP BLUR
+   ========================================= */
+
+.backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   12. ANIMATE-IN UTILITIES (Tailwind compat)
+   ========================================= */
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInFromBottom {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* animate-in trigger classes */
+.animate-in { animation-fill-mode: both; }
+.fade-in    { animation-name: fadeIn; }
+.slide-in-from-bottom-4 { animation-name: slideInFromBottom; }
+.zoom-in    { animation-name: zoomIn; }
+
+/* Duration utilities */
+.duration-300 { animation-duration: 300ms; }
+.duration-400 { animation-duration: 400ms; }
+.duration-500 { animation-duration: 500ms; }
+
+/* AuthModal slide up */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   13. CUSTOM SCROLLBAR for Admin
+   ========================================= */
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+
+/* =========================================
+   14. PRICE TAG & BADGE UTILITIES
+   ========================================= */
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =========================================
+   15. MOBILE SAFE AREAS
+   ========================================= */
+
+@supports (padding: max(0px)) {
+    .pb-safe { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
